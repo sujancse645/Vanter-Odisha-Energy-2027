@@ -1,0 +1,10 @@
+# Challenge data, trained outputs and secrets must never be committed
+data/
+ml/out/
+synthetic-data/
+*.parquet
+*.csv
+*.zip
+node_modules/
+__pycache__/
+.env

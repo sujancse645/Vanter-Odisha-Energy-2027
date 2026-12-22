@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff">
+  <title>SuryaSatya AI · Odisha solar planner</title>
+  <link rel="icon" href="/static/sun.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/insights.css">
+  <script defer src="/static/insights.js"></script>
+  <script defer src="/static/simulator.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="container navbar">
+    <a href="#planner" class="brand" aria-label="SuryaSatya AI home"><img src="/static/sun.svg" alt="">SuryaSatya<span>AI</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#planner">Solar planner</a>
+      <a href="#check">SatyaCheck</a>
+      <a href="#simulate">Before &amp; after</a>
+      <a href="#grid">Grid review</a>
+      <a href="#results">Model results</a>
+    </nav>
+    <div class="status"><span id="health">Connecting</span><button id="help" class="icon-button" aria-label="How this works" title="How this works" data-icon="help"></button></div>
+  </div>
+</header>
+<main class="container" id="app">
+  <div class="heading">
+    <div><h1 id="page-title">Rooftop solar planner</h1><p id="subtitle">Size your system and estimate your savings with local bill data.</p></div>
+    <div class="actions">
+      <button class="btn ghost" id="reset"><i data-icon="reset"></i>Reset</button>
+      <button class="btn primary" id="save"><i data-icon="download"></i>Save plan</button>
+    </div>
+  </div>
+  <noscript>Please enable JavaScript to use the planner.</noscript>
+  <div id="error" role="alert" hidden></div>
+  <div id="loading">Loading the local model…</div>
+  <section id="planner" class="page columns" hidden>
+    <div>
+      <form id="inputs" class="card formcard">
+        <h2><i data-icon="home"></i>Your household</h2>
+        <div class="fields">
+          <label>Electricity circle<div class="input icon-input"><i data-icon="pin"></i><select name="circle" aria-label="Electricity circle"></select></div></label>
+          <label>Monthly electricity use<div class="input"><input name="demand" type="number" min="10" max="5000" step="any" required><span>kWh</span></div></label>
+          <div class="range"><input aria-label="Monthly electricity use slider" type="range" id="demand-slider" min="10" max="1000" step="5"><div><span>10 kWh</span><span>1,000 kWh</span></div></div>
+          <div class="pair">
+            <label>Usable roof<div class="input"><input name="roof" type="number" min="0" max="20000" step="any" required><span>sq ft</span></div></label>
+            <label>Sanctioned load<div class="input"><input name="load" type="number" min="0" max="200" step="any" required><span>kW</span></div></label>
+          </div>
+          <div class="pair">
+            <label>Electricity rate<div class="input"><span>₹</span><input name="rate" type="number" min="0" max="50" step="any" required><span>/ kWh</span></div></label>
+            <label>Export credit<div class="input"><span>₹</span><input name="credit" type="number" min="0" max="50" step="any" required><span>/ kWh</span></div></label>
+          </div>
+        </div>
+        <details id="financing">
+          <summary><i data-icon="wallet"></i>Costs &amp; financing</summary>
+          <div class="fields">
+            <label>Installed cost per kW<div class="input"><span>₹</span><input name="cost" type="number" min="1000" max="500000" step="any" required></div></label>
+            <label>Confirmed upfront support<div class="input"><span>₹</span><input name="support" type="number" min="0" max="2500000" step="any" required></div></label>
+            <div class="pair">
+              <label>Loan share<div class="input"><input name="finance" type="number" min="0" max="100" step="any" required><span>%</span></div></label>
+              <label>Annual interest<div class="input"><input name="interest" type="number" min="0" max="40" step="any" required><span>%</span></div></label>
+            </div>
+            <label>Loan term<div class="input"><input name="years" type="number" min="1" max="30" step="1" required><span>years</span></div></label>
+            <p class="hint">Enter 0% loan share for a cash purchase. Prices, credits and loan terms are examples. Replace them with your own figures.</p>
+          </div>
+        </details>
+        <details id="advanced">
+          <summary><i data-icon="sliders"></i>System &amp; outages</summary>
+          <div class="fields">
+            <label>System size<div class="input"><select name="size" aria-label="System size"><option value="">Automatic sizing</option></select></div></label>
+            <label>Roof space per kW<div class="input"><input name="area_per_kw" type="number" min="30" max="300" step="any" required><span>sq ft</span></div></label>
+            <label>Extra daylight outages per month<div class="input"><input name="downtime" type="number" min="0" max="360" step="any" required><span>hours</span></div></label>
+            <a href="#grid" class="text-link">Check transformer capacity <i data-icon="arrow"></i></a>
+          </div>
+        </details>
+      </form>
+      <div class="footnote"><i data-icon="lock"></i><span>Runs locally. Your entries stay on this device.</span></div>
+    </div>
+    <div class="stack">
+      <article id="summary" class="card summary">
+        <div class="hero">
+          <div class="scene"></div>
+          <div class="hero-content">
+            <div id="advice"></div>
+            <div class="size-value" id="size-value"></div>
+            <p id="coverage"></p>
+            <button id="compare" class="btn white">Compare sizes<i data-icon="arrow"></i></button>
+          </div>
+        </div>
+        <div id="numbers" class="numbers" aria-live="polite"></div>
+      </article>
+      <div class="alert" id="flags" hidden></div>
+      <div class="card insight-strip" id="insights" aria-label="Explore plan evidence"></div>
+      <article class="card chart">
+        <div class="row"><h2>Monthly outlook</h2><div class="switch" id="chart-mode"><button aria-pressed="true" value="energy">Energy</button><button aria-pressed="false" value="money">Savings</button></div></div>
+        <div class="legend" id="legend"></div>
+        <div class="chartplot" id="plot"></div>
+        <div id="chart-info" class="hint"></div>
+      </article>
+      <article id="finance-panel" class="card pad"></article>
+      <details class="card assumptions"><summary><i data-icon="info"></i>How this estimate works</summary><div id="assumptions"></div></details>
+    </div>
+  </section>
+  <section id="check" class="page" hidden>
+    <div class="card context"><div><strong id="check-context"></strong><p id="check-source"></p></div>
+      <div class="actions"><button class="btn secondary" id="current" hidden>Use live plan</button>
+      <button class="btn secondary" id="upload"><i data-icon="upload"></i>Open saved plan</button><input id="certificate" type="file" accept=".json,application/json" hidden></div>
+    </div>
+    <div class="switch tabs" id="check-mode"><button aria-pressed="true" value="vendor">Vendor quote</button><button aria-pressed="false" value="actual">Installed system</button></div>
+    <div class="columns">
+      <form class="card formcard" id="vendor">
+        <h2><i data-icon="file"></i>Quote details</h2>
+        <div class="fields">
+          <label>Quoted system size<div class="input"><input name="size" type="number" min="1" max="5" step=".01" value="3" required><span>kW</span></div></label>
+          <label>Total installed price<div class="input"><span>₹</span><input name="price" type="number" min="1" max="2500000" step="any" value="165000" required></div></label>
+          <label>Promised annual generation<div class="input"><input name="generation" type="number" min="0" max="200000" step="any" value="4200" required><span>kWh</span></div></label>
+          <label>Promised annual savings<div class="input"><span>₹</span><input name="savings" type="number" min="0" max="5000000" step="any" value="21500" required></div></label>
+          <button class="btn primary" type="submit">Check quote<i data-icon="arrow"></i></button>
+        </div>
+      </form>
+      <form class="card formcard" id="actual" hidden>
+        <h2><i data-icon="zap"></i>Monthly bill</h2>
+        <div class="fields">
+          <label>Billing month<div class="input"><select name="month" aria-label="Billing month"></select></div></label>
+          <label>Measured solar generation<div class="input"><input name="generation" type="number" min="0" max="100000" step="any" value="210" required><span>kWh</span></div></label>
+          <label>Grid import<div class="input"><input name="imported" type="number" min="0" max="100000" step="any" value="160" required><span>kWh</span></div></label>
+          <label>Grid export<div class="input"><input name="exported" type="number" min="0" max="100000" step="any" value="115" required><span>kWh</span></div></label>
+          <button class="btn primary" type="submit">Compare bill<i data-icon="arrow"></i></button>
+        </div>
+      </form>
+      <div class="stack" id="check-result" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="simulate" class="page" hidden>
+    <div class="row sim-controls">
+      <div class="switch" id="sim-mode">
+        <button value="history" aria-pressed="true">Historical replay</button>
+        <button value="personal" aria-pressed="false">My bills</button>
+      </div>
+      <label id="scope-label">Validation group <select id="replay-scope"></select></label>
+    </div>
+    <div id="history" class="stack"></div>
+    <div id="personal" class="columns" hidden>
+      <form id="simulation" class="card formcard">
+        <h2><i data-icon="file"></i>My electricity bills</h2>
+        <div class="fields">
+          <p class="hint" id="sim-context"></p>
+          <label>Monthly use before solar (kWh)
+            <textarea id="readings" rows="3" required placeholder="Example: 260, 300, 280"></textarea>
+          </label>
+          <p class="hint">Enter 3 to 12 monthly totals separated by commas or spaces. We use the median as your reference demand.</p>
+          <label>Proposed or installed size<div class="input"><input id="sim-size" type="number" min="1" max="5" step=".01" required><span>kW</span></div></label>
+          <label class="toggle"><input id="has-actual" type="checkbox">Compare installed-system bills</label>
+          <div id="post-inputs" hidden>
+            <p class="hint">Enter one full month per row. Use the same billing period for generation, import and export.</p>
+            <div id="actual-rows"></div>
+            <button type="button" id="add-reading" class="text-link">+ Add a month</button>
+          </div>
+          <div id="sim-error" role="alert" hidden></div>
+          <button type="submit" class="btn primary">Run simulation <i data-icon="arrow"></i></button>
+          <button type="button" class="text-link" id="sim-demo">Try example bills</button>
+        </div>
+      </form>
+      <div id="my-result" class="stack" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="grid" class="page columns" hidden>
+    <form class="card formcard" id="grid-inputs">
+      <h2><i data-icon="grid"></i>Grid assumptions</h2>
+      <div class="fields">
+        <label>Extra daylight outages per month<div class="input"><input name="downtime" type="number" min="0" max="360" step="any" required><span>hours</span></div></label>
+        <label>Transformer rating (optional)<div class="input"><input name="transformer" type="number" min=".01" max="100000" step="any" placeholder="Unknown"><span>kVA</span></div></label>
+        <label>Solar already connected<div class="input"><input name="connected" type="number" min="0" max="100000" step="any" required><span>kW</span></div></label>
+        <div class="pair">
+          <label>Power factor<div class="input"><input name="factor" type="number" min=".01" max="1" step="any" required></div></label>
+          <label>Screening limit<div class="input"><input name="threshold" type="number" min="1" max="100" step="any" required><span>%</span></div></label>
+        </div>
+        <p class="hint">These inputs update the active plan. Example limits are editable. Verify local rules and transformer loading with the utility.</p>
+      </div>
+    </form>
+    <div class="stack" id="grid-results" aria-live="polite"></div>
+  </section>
+  <section id="results" class="page stack" hidden>
+    <article class="card pad" id="validation"></article>
+    <div class="columns">
+      <form class="card formcard" id="bill">
+        <h2><i data-icon="zap"></i>Try a bill estimate</h2>
+        <div class="fields">
+          <label>Electricity circle<div class="input"><select name="circle" aria-label="Estimator circle"></select></div></label>
+          <label>Posting month<div class="input"><select name="month" aria-label="Posting month"></select></div></label>
+          <div class="pair">
+            <label>Capacity<div class="input"><input name="size" value="3" min="0" max="10" step="any" type="number" required><span>kW</span></div></label>
+            <label>Load<div class="input"><input name="load" value="3" min=".1" max="100" step="any" type="number" required><span>kW</span></div></label>
+          </div>
+          <div class="pair">
+            <label>Grid import<div class="input"><input name="imported" type="number" min="0" max="100000" step="any" value="155" required><span>kWh</span></div></label>
+            <label>Grid export<div class="input"><input name="exported" type="number" min="0" max="100000" step="any" value="120" required><span>kWh</span></div></label>
+          </div>
+          <label>Days since meter installation<div class="input"><input name="age" type="number" min="-365" max="3650" value="85" required><span>days</span></div></label>
+          <button class="btn primary" type="submit">Estimate generation<i data-icon="arrow"></i></button>
+        </div>
+      </form>
+      <div class="stack">
+        <article id="inference" class="card pad" aria-live="polite"></article>
+        <article id="breakdown" class="card pad"></article>
+      </div>
+    </div>
+  </section>
+  <footer><span>SuryaSatya AI &nbsp; · &nbsp; Team Vanter</span><span>Odisha &nbsp; / &nbsp; PS 05</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="row"><h2 id="dialog-title"></h2><button aria-label="Close" class="icon-button" id="close" data-icon="close"></button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<div id="print"></div>
+</body></html>

@@ -1,0 +1,160 @@
+{
+ "inspections": {
+  "score": {
+   "accuracy": 0.8119,
+   "macro_recall_balanced": 0.4197,
+   "accuracy_balanced": 0.6959,
+   "macro_recall_top": 0.3411,
+   "amount_MAE": 10867,
+   "amount_WAPE": 0.8236,
+   "amount_median_AE": 5597,
+   "range_coverage": 0.838,
+   "recall_by_type": {
+    "DT": {
+     "baseline": 0.953,
+     "top": 0.94,
+     "balanced": 0.695,
+     "n": 7898
+    },
+    "DAE": {
+     "baseline": 0.301,
+     "top": 0.4,
+     "balanced": 0.703,
+     "n": 1937
+    },
+    "UUE": {
+     "baseline": 0.293,
+     "top": 0.365,
+     "balanced": 0.701,
+     "n": 468
+    },
+    "FSMTR": {
+     "baseline": 0.0,
+     "top": 0.0,
+     "balanced": 0.0,
+     "n": 7
+    },
+    "NOIRR": {
+     "baseline": 0.0,
+     "top": 0.0,
+     "balanced": 0.0,
+     "n": 3
+    }
+   },
+   "drivers": [
+    "k_sec_5_dt",
+    "k_sec_5_dae",
+    "k_sec_45_uue",
+    "k_sec_45_dt",
+    "k_sec_45_dae",
+    "k_sec_4000_uue"
+   ]
+  },
+  "plan": {
+   "accuracy": 0.8133,
+   "macro_recall_balanced": 0.5731,
+   "accuracy_balanced": 0.6693,
+   "macro_recall_top": 0.3414,
+   "amount_MAE": 10974,
+   "amount_WAPE": 0.8318,
+   "amount_median_AE": 5750,
+   "range_coverage": 0.804,
+   "recall_by_type": {
+    "DT": {
+     "baseline": 0.953,
+     "top": 0.945,
+     "balanced": 0.667,
+     "n": 7898
+    },
+    "DAE": {
+     "baseline": 0.301,
+     "top": 0.389,
+     "balanced": 0.666,
+     "n": 1937
+    },
+    "UUE": {
+     "baseline": 0.293,
+     "top": 0.374,
+     "balanced": 0.722,
+     "n": 468
+    },
+    "FSMTR": {
+     "baseline": 0.0,
+     "top": 0.0,
+     "balanced": 0.143,
+     "n": 7
+    },
+    "NOIRR": {
+     "baseline": 0.0,
+     "top": 0.0,
+     "balanced": 0.667,
+     "n": 3
+    }
+   },
+   "drivers": [
+    "k_sec_4000_dae",
+    "k_sec_4000_dt",
+    "k_sec_60_dt",
+    "k_sec_60_dae",
+    "k_sec_60_uue",
+    "k_div_60_uue"
+   ]
+  },
+  "baseline": {
+   "definition": "most common finding / median amount in the same section",
+   "accuracy": 0.7994,
+   "macro_recall": 0.3093,
+   "amount_MAE": 11310,
+   "amount_WAPE": 0.8573,
+   "amount_median_AE": 5900
+  },
+  "always_most_common_accuracy": 0.7658,
+  "n": 10313
+ },
+ "feeders": {
+  "targets": {
+   "billed_energy_kwh": {
+    "label": "kWh billed",
+    "baseline_WAPE": 0.2057,
+    "nidaan_WAPE": 0.1576
+   },
+   "amount_billed_inr": {
+    "label": "amount billed",
+    "baseline_WAPE": 0.2423,
+    "nidaan_WAPE": 0.1945
+   },
+   "amount_collected_inr": {
+    "label": "amount collected",
+    "baseline_WAPE": 0.2709,
+    "nidaan_WAPE": 0.2145
+   }
+  },
+  "loss_points_MAE": {
+   "baseline": 12.33,
+   "nidaan": 9.73
+  },
+  "worst_feeders": {
+   "k": 37,
+   "of": 185,
+   "loss_captured_baseline": 0.9251,
+   "loss_captured_nidaan": 0.9465,
+   "loss_captured_input_only": 0.9149
+  },
+  "n_rows": 1521,
+  "robust_30pct_months_missing_WAPE": 0.1873,
+  "trueloss_next_month": {
+   "feeders": 717,
+   "raw_last_month": 0.1234,
+   "cumulative": 0.1445,
+   "trueloss": 0.112
+  }
+ },
+ "demo": false,
+ "counts": {
+  "inspections": 58005,
+  "feeders": 1300,
+  "areas": 247
+ },
+ "protocol": "Models chosen by grouped cross-validation on train; reported on val, which was not used to choose models.",
+ "note": "Summary scores from the validation split. No challenge records or place names."
+}

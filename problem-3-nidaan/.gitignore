@@ -1,0 +1,8 @@
+# never commit the challenge data or anything trained on it
+data/
+ml/out/
+*.parquet
+!synthetic-data/**/*.parquet
+node_modules/
+__pycache__/
+.env

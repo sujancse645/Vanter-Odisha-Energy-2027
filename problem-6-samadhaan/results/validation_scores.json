@@ -1,0 +1,202 @@
+{
+ "protocol": "fit Apr-Oct 2025, thresholds tuned on Nov 2025, reported on Dec 2025-Jan 2026 (not used for fitting or tuning)",
+ "rows_reported": 91685,
+ "category": {
+  "type_accuracy": {
+   "baseline": 0.6426,
+   "samadhaan_top1": 0.6994,
+   "samadhaan_balanced": 0.496
+  },
+  "type_macro_recall": {
+   "baseline": 0.379,
+   "samadhaan_top1": 0.3741,
+   "samadhaan_balanced": 0.5446
+  },
+  "subtype_macro_recall": {
+   "samadhaan_balanced": 0.3594
+  },
+  "recall_by_type": {
+   "No Power Supply-Individual": {
+    "baseline": 0.751,
+    "samadhaan": 0.553,
+    "n": 54535
+   },
+   "No Power Supply-Area": {
+    "baseline": 0.591,
+    "samadhaan": 0.344,
+    "n": 22094
+   },
+   "Supply Issues": {
+    "baseline": 0.02,
+    "samadhaan": 0.389,
+    "n": 8771
+   },
+   "Meter Management": {
+    "baseline": 0.878,
+    "samadhaan": 0.709,
+    "n": 5225
+   },
+   "Billing Matters": {
+    "baseline": 0.158,
+    "samadhaan": 0.546,
+    "n": 736
+   },
+   "Emergency": {
+    "baseline": 0.084,
+    "samadhaan": 0.707,
+    "n": 225
+   },
+   "Meter Reading": {
+    "baseline": 0.172,
+    "samadhaan": 0.566,
+    "n": 99
+   }
+  },
+  "prior_alpha": 1.0,
+  "baseline_definition": "most common type for channel x section x consumer category (fallbacks: channel x category, channel)"
+ },
+ "safety": {
+  "check_first_tier": {
+   "recall": 0.849,
+   "flagged_share": 0.1907
+  },
+  "red_alert_tier": {
+   "recall": 0.56,
+   "flagged_share": 0.0376
+  },
+  "AUC": 0.913,
+  "baseline_recall": 0.084,
+  "n_emergency": 225,
+  "curve": [
+   {
+    "flagged_share": 0.5,
+    "recall": 0.964
+   },
+   {
+    "flagged_share": 0.3,
+    "recall": 0.916
+   },
+   {
+    "flagged_share": 0.2,
+    "recall": 0.862
+   },
+   {
+    "flagged_share": 0.15,
+    "recall": 0.8
+   },
+   {
+    "flagged_share": 0.1,
+    "recall": 0.747
+   },
+   {
+    "flagged_share": 0.07,
+    "recall": 0.693
+   },
+   {
+    "flagged_share": 0.05,
+    "recall": 0.631
+   },
+   {
+    "flagged_share": 0.03,
+    "recall": 0.524
+   },
+   {
+    "flagged_share": 0.02,
+    "recall": 0.449
+   },
+   {
+    "flagged_share": 0.01,
+    "recall": 0.356
+   }
+  ]
+ },
+ "routing": {
+  "accuracy": 0.9855,
+  "baseline": 0.985,
+  "always_section_office": 0.9339
+ },
+ "automation": {
+  "type": {
+   "threshold": 0.8166,
+   "share": 0.236,
+   "accuracy": 0.9541
+  },
+  "routing": {
+   "threshold": 0.3483,
+   "share": 1.0,
+   "accuracy": 0.9855
+  }
+ },
+ "resolution_time": {
+  "MAE_hours": {
+   "baseline": 105.2,
+   "samadhaan": 97.63
+  },
+  "median_AE_hours": {
+   "baseline": 21.05,
+   "samadhaan": 23.38
+  },
+  "p10_p90_coverage": 0.865
+ },
+ "deadline_breach": {
+  "actual_breach_rate": 0.497,
+  "recall": 0.893,
+  "precision": 0.588,
+  "false_flag_rate": 0.618,
+  "AUC": 0.716,
+  "threshold": 0.4025,
+  "rules": {
+   "No Power Supply-Individual": {
+    "urban_h": 6,
+    "rural_h": 24,
+    "rule": "Normal fuse-off"
+   },
+   "No Power Supply-Area": {
+    "urban_h": 12,
+    "rural_h": 24,
+    "rule": "Line breakdown"
+   },
+   "Supply Issues": {
+    "urban_h": 360,
+    "rural_h": 360,
+    "rule": "Voltage beyond limit (15 days)"
+   },
+   "Meter Management": {
+    "urban_h": 720,
+    "rural_h": 720,
+    "rule": "Burnt meter (30 working days)"
+   },
+   "Billing Matters": {
+    "urban_h": 720,
+    "rural_h": 720,
+    "rule": "Bill complaint (30 days)"
+   },
+   "Emergency": {
+    "urban_h": 6,
+    "rural_h": 24,
+    "rule": "No rule in file; treated as fuse-off (assumption)"
+   },
+   "Meter Reading": {
+    "urban_h": 720,
+    "rural_h": 720,
+    "rule": "Bill complaint (30 days)"
+   }
+  }
+ },
+ "clusters": {
+  "rule": "supply-fault channels, same section, each complaint within 30 min of the previous, 3 or more complaints",
+  "clusters": 5362,
+  "complaints_in_clusters_share": 0.272,
+  "tickets_saved": 19599,
+  "area_outage_share_in_clusters": 0.374,
+  "area_outage_share_outside": 0.209,
+  "supply_type_purity": 0.847,
+  "completion_within_1h_of_cluster_median": 0.653,
+  "same_for_random_groups": 0.151
+ },
+ "speed": {
+  "ms_per_1000_complaints_type_model": 82.7,
+  "cpu_threads": 2
+ },
+ "note": "Summary scores from two later months held apart. No challenge records or place names."
+}

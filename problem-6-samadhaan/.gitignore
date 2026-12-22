@@ -1,0 +1,7 @@
+data/
+*.parquet
+node_modules/
+__pycache__/
+.env
+ml/out/
+client/dist/

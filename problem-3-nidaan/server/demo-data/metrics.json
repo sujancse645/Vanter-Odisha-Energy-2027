@@ -1,0 +1,232 @@
+{
+ "inspections": {
+  "score": {
+   "accuracy": 0.5871,
+   "macro_recall_balanced": 0.5849,
+   "accuracy_balanced": 0.5329,
+   "macro_recall_top": 0.3701,
+   "amount_MAE": 10966,
+   "amount_WAPE": 0.4982,
+   "amount_median_AE": 6454,
+   "range_coverage": 0.789,
+   "recall_by_type": {
+    "DT": {
+     "baseline": 0.99,
+     "top": 0.933,
+     "balanced": 0.466,
+     "n": 6072
+    },
+    "DAE": {
+     "baseline": 0.018,
+     "top": 0.125,
+     "balanced": 0.568,
+     "n": 2593
+    },
+    "UUE": {
+     "baseline": 0.003,
+     "top": 0.053,
+     "balanced": 0.721,
+     "n": 1685
+    }
+   },
+   "drivers": [
+    "k_sec_0.3_uue",
+    "k_div_4000_dt",
+    "k_sec_0.3_dae",
+    "k_sec_0.3_dt",
+    "k_sub_0.3_uue",
+    "k_div_4000_dae"
+   ]
+  },
+  "plan": {
+   "accuracy": 0.5885,
+   "macro_recall_balanced": 0.5701,
+   "accuracy_balanced": 0.5422,
+   "macro_recall_top": 0.4125,
+   "amount_MAE": 11056,
+   "amount_WAPE": 0.5023,
+   "amount_median_AE": 6569,
+   "range_coverage": 0.782,
+   "recall_by_type": {
+    "DT": {
+     "baseline": 0.99,
+     "top": 0.864,
+     "balanced": 0.508,
+     "n": 6072
+    },
+    "DAE": {
+     "baseline": 0.018,
+     "top": 0.235,
+     "balanced": 0.553,
+     "n": 2593
+    },
+    "UUE": {
+     "baseline": 0.003,
+     "top": 0.138,
+     "balanced": 0.649,
+     "n": 1685
+    }
+   },
+   "drivers": [
+    "k_sec_4000_dae",
+    "k_sec_4000_dt",
+    "k_sec_10_uue",
+    "k_sub_10_n",
+    "k_sub_10_dt",
+    "k_div_10_uue"
+   ]
+  },
+  "baseline": {
+   "definition": "most common finding / median amount in the same section",
+   "accuracy": 0.5857,
+   "macro_recall": 0.3369,
+   "amount_MAE": 11024,
+   "amount_WAPE": 0.5008,
+   "amount_median_AE": 6458
+  },
+  "always_most_common_accuracy": 0.5867,
+  "n": 10350
+ },
+ "feeders": {
+  "targets": {
+   "billed_energy_kwh": {
+    "label": "kWh billed",
+    "baseline_WAPE": 0.1558,
+    "nidaan_WAPE": 0.0748
+   },
+   "amount_billed_inr": {
+    "label": "amount billed",
+    "baseline_WAPE": 0.4473,
+    "nidaan_WAPE": 0.0752
+   },
+   "amount_collected_inr": {
+    "label": "amount collected",
+    "baseline_WAPE": 0.4869,
+    "nidaan_WAPE": 0.1118
+   }
+  },
+  "loss_points_MAE": {
+   "baseline": 12.3,
+   "nidaan": 6.14
+  },
+  "worst_feeders": {
+   "k": 36,
+   "of": 182,
+   "loss_captured_baseline": 0.8036,
+   "loss_captured_nidaan": 0.9373,
+   "loss_captured_input_only": 0.8006
+  },
+  "n_rows": 1301,
+  "robust_30pct_months_missing_WAPE": 0.0753,
+  "trueloss_next_month": {
+   "feeders": 760,
+   "raw_last_month": 0.0698,
+   "cumulative": 0.0648,
+   "trueloss": 0.0311
+  }
+ },
+ "timeline": [
+  {
+   "m": "2025-04",
+   "visits": 2880,
+   "assessed": 66470591
+  },
+  {
+   "m": "2025-05",
+   "visits": 3345,
+   "assessed": 75776609
+  },
+  {
+   "m": "2025-06",
+   "visits": 3164,
+   "assessed": 70268805
+  },
+  {
+   "m": "2025-07",
+   "visits": 3520,
+   "assessed": 76371269
+  },
+  {
+   "m": "2025-08",
+   "visits": 3163,
+   "assessed": 68868782
+  },
+  {
+   "m": "2025-09",
+   "visits": 3195,
+   "assessed": 72352448
+  },
+  {
+   "m": "2025-10",
+   "visits": 3187,
+   "assessed": 67596761
+  },
+  {
+   "m": "2025-11",
+   "visits": 3164,
+   "assessed": 74250852
+  },
+  {
+   "m": "2025-12",
+   "visits": 2988,
+   "assessed": 63797039
+  },
+  {
+   "m": "2026-01",
+   "visits": 2891,
+   "assessed": 67340014
+  },
+  {
+   "m": "2026-02",
+   "visits": 2814,
+   "assessed": 62057846
+  },
+  {
+   "m": "2026-03",
+   "visits": 3070,
+   "assessed": 68341922
+  },
+  {
+   "m": "2026-04",
+   "visits": 3023,
+   "assessed": 65634856
+  },
+  {
+   "m": "2026-05",
+   "visits": 2960,
+   "assessed": 65387245
+  },
+  {
+   "m": "2026-06",
+   "visits": 2837,
+   "assessed": 62107224
+  },
+  {
+   "m": "2026-07",
+   "visits": 3140,
+   "assessed": 70494526
+  },
+  {
+   "m": "2026-08",
+   "visits": 3048,
+   "assessed": 70858907
+  },
+  {
+   "m": "2026-09",
+   "visits": 3190,
+   "assessed": 65305794
+  },
+  {
+   "m": "2026-10",
+   "visits": 2443,
+   "assessed": 53602030
+  }
+ ],
+ "demo": true,
+ "counts": {
+  "inspections": 58022,
+  "feeders": 1300,
+  "areas": 230
+ },
+ "protocol": "Models chosen by grouped cross-validation on train; reported on val, which was not used to choose models."
+}
